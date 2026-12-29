@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="AIGate — دروازه واحد برای دسترسی به همه مدل‌های هوش مصنوعی با توزیع Round-Robin">
+  <title>AIGate — دروازه هوشمند مدل‌ها</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%235eead4'/%3E%3Cpath d='M11 12h4c4 0 5 8 9 8h5M11 28h4c4 0 5-8 9-8' fill='none' stroke='%2306201a' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='20' r='2.6' fill='%2306201a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div id="login-screen" class="login-screen hidden">
+    <form id="login-form" class="login-card" autocomplete="off">
+      <div class="brand brand-login">
+        <span class="brand-mark">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#bg2)"/>
+            <path d="M11 12h4c4 0 5 8 9 8h5M11 28h4c4 0 5-8 9-8" stroke="#06201a" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="30" cy="20" r="2.6" fill="#06201a"/>
+            <circle cx="11" cy="12" r="2.2" fill="#06201a"/>
+            <circle cx="11" cy="28" r="2.2" fill="#06201a"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-name">AIGate</div>
+          <div class="brand-sub">دروازه هوشمند مدل‌ها</div>
+        </div>
+      </div>
+      <h1>ورود به پنل مدیریت</h1>
+      <p>برای دسترسی به پنل از طریق شبکه، توکن مدیریت را وارد کنید. این توکن هنگام اجرای AIGate در کنسول چاپ می‌شود.</p>
+      <label class="field">
+        <span class="field-label">توکن مدیریت</span>
+        <input id="login-token" class="input" type="password" dir="ltr" placeholder="adm_..." autocomplete="current-password" required>
+      </label>
+      <div id="login-error" class="form-error hidden"></div>
+      <button class="btn primary lg block" type="submit" id="login-submit">ورود به پنل</button>
+    </form>
+  </div>
+
+  <div id="shell" class="shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#/dashboard" aria-label="AIGate">
+        <span class="brand-mark">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5eead4"/><stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#bg1)"/>
+            <path d="M11 12h4c4 0 5 8 9 8h5M11 28h4c4 0 5-8 9-8" stroke="#06201a" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="30" cy="20" r="2.6" fill="#06201a"/>
+            <circle cx="11" cy="12" r="2.2" fill="#06201a"/>
+            <circle cx="11" cy="28" r="2.2" fill="#06201a"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-name">AIGate</div>
+          <div class="brand-sub">دروازه هوشمند مدل‌ها</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="ناوبری اصلی">
+        <div class="nav-label">فضای کار</div>
+        <a class="nav-item" href="#/dashboard" data-nav="dashboard">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+          <span>داشبورد</span>
+        </a>
+        <a class="nav-item" href="#/providers" data-nav="providers">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>
+          <span>پرووایدرها</span>
+          <span class="nav-badge" id="nav-providers-count">۰</span>
+        </a>
+        <a class="nav-item" href="#/models" data-nav="models">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <span>مدل‌ها</span>
+          <span class="nav-badge" id="nav-models-count">۰</span>
+        </a>
+        <a class="nav-item" href="#/clients" data-nav="clients">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
+          <span>اتصال کلاینت‌ها</span>
+        </a>
+        <div class="nav-label nav-label-second">مدیریت</div>
+        <a class="nav-item" href="#/settings" data-nav="settings">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+          <span>تنظیمات</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-card">
+          <div class="status-line">
+            <span class="pulse-dot"></span>
+            <span>سرویس آنلاین است</span>
+            <span class="status-ver" id="side-version">v1.0.0</span>
+          </div>
+          <button class="endpoint-mini" type="button" data-action="copy-origin" title="کپی آدرس دروازه">
+            <span dir="ltr" id="side-origin">http://127.0.0.1:8080</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="page-title">داشبورد</h1>
+          <p id="page-subtitle">نمای کلی ترافیک و سلامت پرووایدرها</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="live-chip"><span class="pulse-dot"></span> متصل</span>
+          <button class="icon-btn" type="button" data-action="refresh-data" id="refresh-btn" aria-label="به‌روزرسانی داده‌ها" title="به‌روزرسانی">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 6.3M20 5v6h-6"/></svg>
+          </button>
+          <button class="icon-btn" type="button" data-action="theme-toggle" id="theme-btn" aria-label="تغییر روشنایی" title="تغییر تم">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 018.5 4 8.5 8.5 0 1020 15.5z"/></svg>
+          </button>
+        </div>
+      </header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="chart-tip" class="chart-tip hidden" role="tooltip"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

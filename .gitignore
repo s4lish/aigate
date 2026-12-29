@@ -1,0 +1,15 @@
+# local runtime data (contains provider API keys, access keys and admin token)
+data/
+
+# compiled binaries
+bin/
+*.exe
+
+# scratch / OS files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# service logs
+logs/
